@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Automotive SoC Real-World Dataset Live RTL Demo</title>
+<style>
+  :root {
+    --bg: #0b111e; --panel: #131c2e; --panel-border: #23324d;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+    --green: #10b981; --amber: #f59e0b; --orange: #f97316; --red: #ef4444; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px; font-size: 13px; }
+  body.ws-stale .kpi, body.ws-stale canvas { opacity: 0.65; }
+  .header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 10px; gap: 10px;
+  }
+  .title-block h1 { font-size: 16px; font-weight: 700; color: #f8fafc; }
+  .title-block .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; border: 1px solid transparent; }
+  .pill-live { background: rgba(16,185,129,0.15); color: var(--green); border-color: rgba(16,185,129,0.4); }
+  .pill-stale { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: var(--red); }
+  .pill-mode-0 { background: rgba(16,185,129,0.18); color: var(--green); border-color: var(--green); }
+  .pill-mode-1 { background: rgba(245,158,11,0.18); color: var(--amber); border-color: var(--amber); }
+  .pill-mode-2 { background: rgba(249,115,22,0.2); color: var(--orange); border-color: var(--orange); }
+  .pill-mode-3 { background: rgba(239,68,68,0.22); color: var(--red); border-color: var(--red); }
+  .pill-warn { background: rgba(239,68,68,0.15); color: var(--red); border-color: rgba(239,68,68,0.4); }
+  .pill-idle { background: rgba(148,163,184,0.12); color: var(--muted); border-color: var(--panel-border); }
+
+  .notice-bar {
+    background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 8px; padding: 7px 12px; margin-bottom: 10px; font-size: 11px; color: #bae6fd;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .grid-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .grid-main { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 1100px) { .grid-top, .grid-main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 12px 14px; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+
+  .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 9px; }
+  select, input[type="number"] { background: #0f172a; color: var(--text); border: 1px solid var(--panel-border); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+  button { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #334155; border-color: var(--accent); }
+  button.btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  button.btn-danger { background: #991b1b; border-color: #ef4444; color: #fff; }
+  button.btn-warn { background: #9a3412; border-color: #f97316; color: #fff; }
+  button.btn-green { background: #065f46; border-color: #10b981; color: #fff; }
+
+  .timebase-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tb-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 7px; padding: 8px; }
+  .tb-box .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .tb-box .val { font-size: 13px; font-weight: 700; margin-top: 2px; font-family: 'Consolas', monospace; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 8px 10px; }
+  .kpi .k-lbl { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .kpi .k-val { font-size: 18px; font-weight: 700; margin-top: 3px; font-family: 'Consolas', monospace; }
+
+  .prov-tag { font-size: 9px; padding: 1px 5px; border-radius: 4px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; }
+  .prov-REC { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .prov-NOM { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+  .prov-UNA { background: rgba(245,158,11,0.18); color: #fcd34d; }
+  .prov-INJ { background: rgba(239,68,68,0.22); color: #fca5a5; }
+
+  canvas { width: 100%; height: 125px; background: #090e19; border: 1px solid #1e293b; border-radius: 8px; display: block; margin-bottom: 8px; }
+
+  .fault-leds { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 10px; }
+  .led { text-align: center; padding: 6px 3px; border-radius: 6px; background: #0f172a; border: 1px solid #1e293b; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .led.hist { border-color: var(--amber); color: #fde68a; }
+  .led.on { background: rgba(239,68,68,0.24); border-color: var(--red); color: #fecaca; box-shadow: 0 0 10px rgba(239,68,68,0.35); }
+
+  .inj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 8px; }
+  .inj-btn { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; font-size: 11px; }
+
+  .rtl-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .rtl-table th, .rtl-table td { padding: 4px 6px; border-bottom: 1px solid #1e293b; text-align: left; }
+  .rtl-table th { color: var(--muted); font-weight: 600; }
+  .mono { font-family: 'Consolas', monospace; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-block">
+      <h1>Automotive Monitoring &amp; Fault Recovery SoC &mdash; Live RTL Audit Dashboard</h1>
+      <div class="sub">RVCE &times; Greaves Electric Mobility | Vivado 2025.2 XSim (SystemVerilog RTL + PicoRV32 @ 50 MHz, 20 ns/cycle)</div>
+    </div>
+    <div class="status-pills">
+      <span class="pill pill-live" id="wsStatus">WS: CONNECTING</span>
+      <span class="pill pill-mode-0" id="opModePill">MODE: NORMAL</span>
+      <span class="pill pill-idle" id="safePill">SAFE_STATE: 0</span>
+      <span class="pill pill-idle" id="critPill">CRIT_LATCH: 0</span>
+      <span class="pill pill-idle" id="stallPill">CPU: RUNNING</span>
+    </div>
+  </div>
+
+  <div class="notice-bar">
+    <span><strong>Open-Loop Telemetry Replay Notice:</strong> Recorded dataset RPM &amp; currents do not dynamically respond to SoC shutdown/derating commands; actuator outputs are reported separately below.</span>
+    <span class="mono" id="injBanner">Active Injections: NONE</span>
+  </div>
+
+  <div class="grid-top">
+    <div class="card">
+      <h2><span>Dataset Replay &amp; Vivado XSim Controls</span><span class="prov-tag" id="loopBadge">LOOP 0 | SAMPLE 0/0</span></h2>
+      <div class="controls-row">
+        <select id="profileSelect" style="min-width: 260px;">
+          <option value="esogu_15lms_thermal_transition">ESOGU 15LMS Thermal Transition (&gt;=85 C)</option>
+          <option value="esogu_35lms_high_speed">ESOGU 35LMS High-Speed Urban (4543 RPM)</option>
+          <option value="esogu_25lms_mixed_drive">ESOGU 25LMS Mixed Load &amp; Regen</option>
+          <option value="technion_normal_motor">Technion Healthy 3-Phase Currents</option>
+          <option value="technion_open_phase_fault">Technion Open-Phase Fault (Disconnect)</option>
+        </select>
+        <button class="btn-primary" onclick="apiPost('/api/control/start', {profile: getProfile()})">&#9654; Play</button>
+        <button onclick="apiPost('/api/control/pause')">&#10074;&#10074; Pause</button>
+        <button onclick="apiPost('/api/control/step')">Step +1</button>
+        <button onclick="apiPost('/api/control/reset')">Reset SoC</button>
+        <a href="/api/export/csv" style="text-decoration:none;"><button type="button">Export Full CSV</button></a>
+      </div>
+      <div class="controls-row">
+        <label>Replay Rate: <strong id="speedLbl">5.0 Hz</strong></label>
+        <input type="range" id="speedSlider" min="1" max="15" step="0.5" value="5" oninput="setSpeed(this.value)" style="width: 150px;">
+        <span style="color:var(--muted);" id="sourceLbl">Source: 15LMS.csv</span>
+      </div>
+      <div class="timebase-grid">
+        <div class="tb-box"><div class="lbl">Dataset Time</div><div class="val" id="tbDataset">0.000 s</div></div>
+        <div class="tb-box"><div class="lbl">RTL Sim Time (50 MHz)</div><div class="val" id="tbSimNs">0 ns</div></div>
+        <div class="tb-box"><div class="lbl">RTL Cycles</div><div class="val" id="tbCycles">0</div></div>
+        <div class="tb-box"><div class="lbl">XSim Wall Step</div><div class="val" id="tbWall">0.0 ms</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>Fault Injection &amp; Autonomous HW Recovery Controls</span><span class="prov-tag">LIVE RTL STIMULUS</span></h2>
+      <div class="controls-row" style="margin-bottom:8px;">
+        <label>Duration (steps): <input type="number" id="injDur" value="4" min="1" max="30" style="width:55px;"></label>
+        <button class="btn-warn" id="stallBtn" onclick="toggleStall()">Stall PicoRV32 CPU</button>
+        <button class="btn-green" onclick="apiPost('/api/soc/clear', {auth_key:'0xA55A'})">Auth Clear (0xA55A)</button>
+        <button onclick="apiPost('/api/soc/clear', {auth_key:'0x1234'})">Bad Key (0x1234)</button>
+      </div>
+      <div class="inj-grid">
+        <button class="inj-btn btn-danger" onclick="inject('ov', 64.0)"><span>Inject Battery OV (64.0 V)</span><span>CRITICAL</span></button>
+        <button class="inj-btn btn-warn" onclick="inject('uv', 31.0)"><span>Inject Battery UV (31.0 V)</span><span>MAJOR</span></button>
+        <button class="inj-btn btn-danger" onclick="inject('oc', 35.0)"><span>Inject Motor OC (35.0 A)</span><span>CRITICAL</span></button>
+        <button class="inj-btn btn-warn" onclick="inject('ot', 92)"><span>Inject Overtemp (92 &deg;C)</span><span>WARNING</span></button>
+        <button class="inj-btn btn-warn" onclick="inject('sns', 11)"><span>Inject Sensor Fault (0b1011)</span><span>MAJOR</span></button>
+        <button class="inj-btn btn-warn" onclick="inject('imbal', 22.0)"><span>Inject Phase Imbalance</span><span>MAJOR</span></button>
+        <button class="inj-btn btn-warn" onclick="inject('os', 5500)"><span>Inject Overspeed (5500 RPM)</span><span>MAJOR</span></button>
+        <button class="inj-btn" onclick="apiPost('/api/fault/clear_injections')"><span>Stop Overlay Injections</span><span>RESET</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <div class="card">
+      <h2><span>Input Telemetry Waveforms (Open-Loop Stimulus)</span><span class="mono" id="freqBadge">Freq: N/A</span></h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl"><span>DC Bus Voltage</span><span class="prov-tag" id="tagV">NOM</span></div><div class="k-val" id="kpiV">48.0 V</div></div>
+        <div class="kpi"><div class="k-lbl"><span>Motor Temp</span><span class="prov-tag" id="tagT">NOM</span></div><div class="k-val" id="kpiT">25 &deg;C</div></div>
+        <div class="kpi"><div class="k-lbl"><span>Motor Speed</span><span class="prov-tag" id="tagS">REC</span></div><div class="k-val" id="kpiS">0 RPM</div></div>
+        <div class="kpi"><div class="k-lbl"><span>Peak / Ia RMS</span><span class="prov-tag" id="tagI">UNA</span></div><div class="k-val" id="kpiI">0.0 / 0.0 A</div></div>
+      </div>
+      <canvas id="chartV" width="650" height="125"></canvas>
+      <canvas id="chartI" width="650" height="125"></canvas>
+      <canvas id="chartSpd" width="650" height="125"></canvas>
+    </div>
+
+    <div class="card">
+      <h2><span>RTL Fault Detector, Commanded Actuators &amp; FSM</span><span class="mono" id="fsmLbl">FSM: IDLE</span></h2>
+      <div class="fault-leds" title="Red = Active Now | Amber Border = Historical Since Reset">
+        <div class="led" id="led0">BAT_OV</div>
+        <div class="led" id="led1">MTR_OC</div>
+        <div class="led" id="led2">SNS_FLT</div>
+        <div class="led" id="led3">BAT_UV</div>
+        <div class="led" id="led4">MTR_OS</div>
+        <div class="led" id="led5">PH_IMB</div>
+        <div class="led" id="led6">MTR_OT</div>
+      </div>
+      <table class="rtl-table" style="margin-bottom:8px;">
+        <tr><th>RTL Metric</th><th>Measured Value</th><th>Boundary / Notes</th></tr>
+        <tr><td>Latest Fault Event</td><td class="mono" id="rtlLastFlt">NONE (0x00)</td><td class="mono" id="rtlEvents">Events: 0 | Sev: INFO</td></tr>
+        <tr><td>Detection / Rec / E2E</td><td class="mono" id="rtlLat">0 / 0 / 0 cyc</td><td class="mono" id="rtlCritLat">Retained Crit Rec: 0 cyc</td></tr>
+        <tr><td>Imbalance MS / Thresh</td><td class="mono" id="rtlImbal">0 / 10000</td><td class="mono" id="rtlRms3">RMS(A,B,C): 0, 0, 0 A</td></tr>
+      </table>
+      <h2><span>Commanded Subsystem Actuator Outputs (RTL)</span></h2>
+      <table class="rtl-table" style="margin-bottom:8px;">
+        <thead><tr><th>Subsystem</th><th>Ch En</th><th>Isolate</th><th>RedSel</th><th>Derating</th></tr></thead>
+        <tbody id="subsysBody"></tbody>
+      </table>
+      <h2><span>Step Snapshot &amp; Cycle-Level FSM Trace Log</span></h2>
+      <div style="max-height:135px; overflow-y:auto;">
+        <table class="rtl-table">
+          <thead><tr><th>Step</th><th>t_ds(s)</th><th>Mode</th><th>Fault</th><th>FSM Trace</th><th>Rec</th></tr></thead>
+          <tbody id="eventBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+<script>
+let ws = null, cpuStalled = false, lastSegId = null, lastRenderedStep = null;
+const histV = [], histT = [], histIa = [], histIb = [], histIc = [], histSpd = [], histImb = [];
+const MAX_PTS = 80;
+
+function getProfile() { return document.getElementById('profileSelect').value; }
+async function apiPost(url, body = {}) {
+  const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+  return res.json();
+}
+function setSpeed(val) {
+  document.getElementById('speedLbl').textContent = parseFloat(val).toFixed(1) + ' Hz';
+  apiPost('/api/control/speed', {speed_hz: parseFloat(val)});
+}
+function inject(ftype, mag) {
+  const dur = parseInt(document.getElementById('injDur').value || '4', 10);
+  apiPost('/api/fault/inject', {fault_type: ftype, magnitude: mag, duration_steps: dur});
+}
+function toggleStall() {
+  cpuStalled = !cpuStalled;
+  apiPost('/api/soc/cpu_stall', {stalled: cpuStalled});
+}
+function clearPlotHistory(curStep) {
+  histV.length = histT.length = histIa.length = histIb.length = histIc.length = histSpd.length = histImb.length = 0;
+  document.getElementById('eventBody').innerHTML = '';
+  lastRenderedStep = curStep ?? null;
+}
+function setProvTag(elId, prov) {
+  const el = document.getElementById(elId);
+  el.textContent = prov;
+  const cls = prov === 'RECORDED' ? 'prov-REC' : prov === 'INJECTED' ? 'prov-INJ' : prov === 'UNAVAILABLE' ? 'prov-UNA' : 'prov-NOM';
+  el.className = `prov-tag ${cls}`;
+}
+function drawChart(canvasId, seriesList, yMin, yMax, title) {
+  const c = document.getElementById(canvasId);
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { const y = (h * i) / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  ctx.fillStyle = '#94a3b8'; ctx.font = '10px Consolas';
+  ctx.fillText(`${title}  [range ${yMin}..${yMax}]`, 8, 13);
+  for (const s of seriesList) {
+    if (s.data.length < 2) continue;
+    ctx.strokeStyle = s.color; ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    s.data.forEach((v, idx) => {
+      const x = (idx / (MAX_PTS - 1)) * (w - 16) + 8;
+      const norm = Math.max(0, Math.min(1, (v - yMin) / (yMax - yMin)));
+      const y = h - 8 - norm * (h - 24);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+}
+
+function updateUI(p) {
+  if (!p || !p.rtl) return;
+  const r = p.rtl, dr = p.dataset_row || {}, sp = p.signal_provenance || {};
+  if (lastSegId !== null && p.segment_id !== lastSegId) clearPlotHistory(r.step);
+  lastSegId = p.segment_id;
+  document.getElementById('loopBadge').textContent = `LOOP ${p.loop_count || 0} | SAMPLE ${p.cursor}/${p.total_samples}`;
+  document.getElementById('sourceLbl').textContent = `Source: ${p.source_file || p.profile}`;
+  document.getElementById('tbDataset').textContent = `${(dr.dataset_time_s || 0).toFixed(3)} s`;
+  document.getElementById('tbSimNs').textContent = `${r.sim_ns || 0} ns`;
+  document.getElementById('tbCycles').textContent = `${r.cycles || 0}`;
+  document.getElementById('tbWall').textContent = `${(r.wall_step_ms || 0).toFixed(1)} ms`;
+
+  const injDet = p.active_injections_detail || [];
+  document.getElementById('injBanner').textContent = injDet.length
+    ? 'Active Injections: ' + injDet.map(d => `${d.type.toUpperCase()}=${d.magnitude} (rem ${d.remaining_after})`).join(', ')
+    : 'Active Injections: NONE';
+
+  setProvTag('tagV', sp.v_bus || 'NOMINAL');
+  setProvTag('tagT', sp.temp || 'NOMINAL');
+  setProvTag('tagS', sp.speed || 'RECORDED');
+  setProvTag('tagI', sp.i_abc || 'UNAVAILABLE');
+
+  const modePill = document.getElementById('opModePill');
+  modePill.textContent = `MODE: ${r.op_mode_name}`;
+  modePill.className = `pill pill-mode-${r.op_mode}`;
+  document.getElementById('safePill').textContent = `SAFE_STATE: ${r.safe_state}`;
+  document.getElementById('safePill').className = r.safe_state ? 'pill pill-warn' : 'pill pill-idle';
+  document.getElementById('critPill').textContent = `CRIT_LATCH: ${r.crit_latched}`;
+  document.getElementById('critPill').className = r.crit_latched ? 'pill pill-warn' : 'pill pill-idle';
+
+  cpuStalled = !!p.cpu_stall;
+  document.getElementById('stallPill').textContent = cpuStalled ? 'CPU: STALLED (HW ONLY)' : 'CPU: RUNNING';
+  document.getElementById('stallPill').className = cpuStalled ? 'pill pill-warn' : 'pill pill-idle';
+  document.getElementById('stallBtn').textContent = cpuStalled ? 'Resume PicoRV32 CPU' : 'Stall PicoRV32 CPU';
+
+  document.getElementById('kpiV').textContent = `${r.v_bus_v.toFixed(1)} V`;
+  document.getElementById('kpiT').textContent = `${r.temp} \u00B0C`;
+  document.getElementById('kpiS').textContent = `${r.speed} RPM`;
+  document.getElementById('kpiI').textContent = (sp.i_abc === 'UNAVAILABLE') ? 'UNAVAILABLE' : `${r.i_peak_a.toFixed(1)} / ${r.i_a_rms_a.toFixed(1)} A`;
+  document.getElementById('freqBadge').textContent = (r.freq_valid && r.freq_hz_display !== null) ? `Freq: ${r.freq_hz_display} Hz (VALID)` : 'Freq: N/A (freq_valid=0)';
+
+  document.getElementById('fsmLbl').textContent = `FSM: ${r.fsm_state_name}`;
+  (r.fault_flags || []).forEach(f => {
+    const el = document.getElementById(`led${f.bit}`);
+    if (el) el.className = f.active ? 'led on' : (f.historical ? 'led hist' : 'led');
+  });
+
+  document.getElementById('rtlLastFlt').textContent = `${r.last_fault_name} (${r.last_fault_id_hex})`;
+  document.getElementById('rtlEvents').textContent = `Events: ${r.mon_events} | Sev: ${r.last_severity_name}`;
+  document.getElementById('rtlLat').textContent = `${r.det_lat} / ${r.rec_lat} / ${r.e2e_lat} cyc`;
+  document.getElementById('rtlCritLat').textContent = `Retained Crit Rec: ${r.last_crit_rec_lat || 0} cyc (${(r.last_crit_rec_lat || 0)*20} ns)`;
+  document.getElementById('rtlImbal').textContent = `${r.imbal_ms} / ${r.thresh_imbal_ms || 10000}`;
+  document.getElementById('rtlRms3').textContent = `RMS(A,B,C): ${r.i_a_rms_a}, ${r.i_b_rms_a}, ${r.i_c_rms_a} A`;
+
+  const subs = r.subsystems || {};
+  document.getElementById('subsysBody').innerHTML = ['motor', 'sensor', 'battery', 'comm'].map(k => {
+    const s = subs[k] || {};
+    return `<tr><td>${k.toUpperCase()}</td><td class="mono">${s.ch_en ?? '-'}</td><td class="mono">${s.ch_iso ?? '-'}</td><td class="mono">${s.red_sel ?? 0}</td><td class="mono">${s.derate_label || '-'}</td></tr>`;
+  }).join('');
+
+  histV.push(r.v_bus_v); if (histV.length > MAX_PTS) histV.shift();
+  histT.push(r.temp); if (histT.length > MAX_PTS) histT.shift();
+  histIa.push(r.i_a_a); if (histIa.length > MAX_PTS) histIa.shift();
+  histIb.push(r.i_b_a); if (histIb.length > MAX_PTS) histIb.shift();
+  histIc.push(r.i_c_a); if (histIc.length > MAX_PTS) histIc.shift();
+  histSpd.push(r.speed); if (histSpd.length > MAX_PTS) histSpd.shift();
+  histImb.push(r.imbal_ms); if (histImb.length > MAX_PTS) histImb.shift();
+
+  drawChart('chartV', [{data: histV, color: '#38bdf8'}, {data: histT, color: '#f97316'}], 0, 110, 'Blue: V_bus (V) | Orange: Temp (C)');
+  drawChart('chartI', [{data: histIa, color: '#10b981'}, {data: histIb, color: '#a855f7'}, {data: histIc, color: '#eab308'}], -42, 42, '3-Phase Currents Ia(green), Ib(purple), Ic(yellow) [A]');
+  drawChart('chartSpd', [{data: histSpd, color: '#38bdf8'}, {data: histImb, color: '#f43f5e'}], 0, 12000, 'Blue: Speed (RPM) | Pink: Imbalance MS ((0.1A)^2)');
+
+  if (r.step > 0 && r.step !== lastRenderedStep) {
+    lastRenderedStep = r.step;
+    const tbody = document.getElementById('eventBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono">${r.step}</td><td class="mono">${(dr.dataset_time_s||0).toFixed(3)}</td><td class="mono">${r.op_mode_name}</td><td class="mono">${r.last_fault_id_hex}</td><td class="mono">${r.fsm_trace || '-'}</td><td class="mono">${r.rec_lat}</td>`;
+    tbody.prepend(tr);
+    while (tbody.children.length > 25) tbody.removeChild(tbody.lastChild);
+  }
+}
+
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onopen = () => {
+    document.body.classList.remove('ws-stale');
+    const s = document.getElementById('wsStatus');
+    s.textContent = 'WS: LIVE RTL'; s.className = 'pill pill-live';
+  };
+  ws.onmessage = (ev) => { updateUI(JSON.parse(ev.data)); };
+  ws.onclose = () => {
+    document.body.classList.add('ws-stale');
+    const s = document.getElementById('wsStatus');
+    s.textContent = 'WS: DISCONNECTED (STALE)'; s.className = 'pill pill-stale';
+    setTimeout(connectWS, 1500);
+  };
+}
+document.getElementById('profileSelect').addEventListener('change', (e) => {
+  apiPost('/api/control/profile', {profile: e.target.value});
+});
+fetch('/api/profiles').then(r => r.json()).then(meta => {
+  const sel = document.getElementById('profileSelect');
+  const availMap = {};
+  (meta.profiles || []).forEach(p => { availMap[p.profile] = p.available !== false; });
+  Array.from(sel.options).forEach(opt => {
+    if (availMap[opt.value] === false) {
+      opt.disabled = true;
+      opt.textContent += ' [Run SETUP_DATASET_DEMO.bat to fetch]';
+    }
+  });
+}).catch(() => {});
+connectWS();
+</script>
+</body>
+</html>

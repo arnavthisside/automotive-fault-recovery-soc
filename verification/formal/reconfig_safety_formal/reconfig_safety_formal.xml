@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-11-25T06:23:33" hostname="<workstation>" package="reconfig_safety_formal" id="0" name="default" tests="11" errors="0" failures="0" time="2" skipped="3">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:106.17-106.54" time="0" type="ASSERT" location="reconfig_safety_formal.sv:106.17-106.54" id="_witness_.check_reconfig_safety_formal_sv_106_assert_207">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:106.17-106.54" time="0" type="ASSERT" location="reconfig_safety_formal.sv:106.17-106.54" id="_witness_.check_reconfig_safety_formal_sv_106_assert_209">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:106.17-106.54" time="0" type="ASSERT" location="reconfig_safety_formal.sv:106.17-106.54" id="_witness_.check_reconfig_safety_formal_sv_106_assert_211">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:106.17-106.54" time="0" type="ASSERT" location="reconfig_safety_formal.sv:106.17-106.54" id="_witness_.check_reconfig_safety_formal_sv_106_assert_213">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:110.17-110.50" time="0" type="ASSERT" location="reconfig_safety_formal.sv:110.17-110.50" id="_witness_.check_reconfig_safety_formal_sv_110_assert_215">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:111.17-111.43" time="0" type="ASSERT" location="reconfig_safety_formal.sv:111.17-111.43" id="_witness_.check_reconfig_safety_formal_sv_111_assert_217">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:116.17-116.46" time="0" type="ASSERT" location="reconfig_safety_formal.sv:116.17-116.46" id="_witness_.check_reconfig_safety_formal_sv_116_assert_227">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reconfig_safety_formal at reconfig_safety_formal.sv:117.17-117.55" time="0" type="ASSERT" location="reconfig_safety_formal.sv:117.17-117.55" id="_witness_.check_reconfig_safety_formal_sv_117_assert_229">
+</testcase>
+<testcase classname="default" name="Property COVER in reconfig_safety_formal at reconfig_safety_formal.sv:121.13-121.47" time="0" type="COVER" location="reconfig_safety_formal.sv:121.13-121.47" id="_witness_.check_reconfig_safety_formal_sv_121_cover_231">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in reconfig_safety_formal at reconfig_safety_formal.sv:122.13-122.39" time="0" type="COVER" location="reconfig_safety_formal.sv:122.13-122.39" id="_witness_.check_reconfig_safety_formal_sv_122_cover_233">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in reconfig_safety_formal at reconfig_safety_formal.sv:123.13-123.46" time="0" type="COVER" location="reconfig_safety_formal.sv:123.13-123.46" id="_witness_.check_reconfig_safety_formal_sv_123_cover_235">
+<skipped />
+</testcase>
+<system-out>SBY  6:23:30 [verification/formal/reconfig_safety_formal] Removing directory '/mnt/c/Users/arnav/OneDrive/Desktop/coe int proj/automotive-fault-recovery-soc/verification/formal/reconfig_safety_formal'.
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] Copy '/mnt/c/Users/arnav/OneDrive/Desktop/coe int proj/automotive-fault-recovery-soc/verification/formal/reconfig_safety_formal.sv' to '/mnt/c/Users/arnav/OneDrive/Desktop/coe int proj/automotive-fault-recovery-soc/verification/formal/reconfig_safety_formal/src/reconfig_safety_formal.sv'.
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] engine_0: smtbmc z3
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] base: starting process &quot;cd verification/formal/reconfig_safety_formal/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] base: finished (returncode=0)
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] prep: starting process &quot;cd verification/formal/reconfig_safety_formal/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] prep: finished (returncode=0)
+SBY  6:23:31 [verification/formal/reconfig_safety_formal] smt2: starting process &quot;cd verification/formal/reconfig_safety_formal/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] smt2: finished (returncode=0)
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: starting process &quot;cd verification/formal/reconfig_safety_formal; yosys-smtbmc -s z3 --presat --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.induction: starting process &quot;cd verification/formal/reconfig_safety_formal; yosys-smtbmc -s z3 --presat -i --noprogress -t 12  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:23:32 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.induction: ##   0:00:00  Status: passed
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.induction: finished (returncode=0)
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.induction: Status returned by engine for induction: pass
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:01  Checking assertions in step 10..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:01  Checking assumptions in step 11..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:01  Checking assertions in step 11..
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: ##   0:00:01  Status: passed
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: finished (returncode=0)
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] summary: engine_0 did not produce any traces
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] summary: successful proof by k-induction.
+SBY  6:23:33 [verification/formal/reconfig_safety_formal] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

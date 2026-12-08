@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state></wave_state>
+   <db_ref_list>
+      <db_ref path="tb_integrated_automotive_demo_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="fault_recovery_pkg" />
+            <top_module name="glbl" />
+            <top_module name="tb_integrated_automotive_demo" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="658000.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="685000.000 ns"></ZoomEndTime>
+      <Cursor1Time time="678430.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="240"></NameColumnWidth>
+      <ValueColumnWidth column_width="100"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="4" />
+   <wvobject fp_name="Clock and Reset" type="group">
+      <obj_property name="label">Clock and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_integrated_automotive_demo/clk" type="logic"><obj_property name="ElementShortName">clk</obj_property><obj_property name="ObjectShortName">clk</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/rst_ni" type="logic"><obj_property name="ElementShortName">rst_ni</obj_property><obj_property name="ObjectShortName">rst_ni</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/cpu_stall" type="logic"><obj_property name="ElementShortName">cpu_stall</obj_property><obj_property name="ObjectShortName">cpu_stall</obj_property></wvobject>
+   </wvobject>
+   <wvobject fp_name="Automotive Signal Inputs" type="group">
+      <obj_property name="label">Automotive Signal Inputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_sample_valid" type="logic"><obj_property name="ElementShortName">mon_sample_valid</obj_property><obj_property name="ObjectShortName">mon_sample_valid</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_v_bus" type="array"><obj_property name="ElementShortName">mon_v_bus[15:0]</obj_property><obj_property name="ObjectShortName">mon_v_bus[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_i_a" type="array"><obj_property name="ElementShortName">mon_i_a[15:0]</obj_property><obj_property name="ObjectShortName">mon_i_a[15:0]</obj_property><obj_property name="Radix">SIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_i_b" type="array"><obj_property name="ElementShortName">mon_i_b[15:0]</obj_property><obj_property name="ObjectShortName">mon_i_b[15:0]</obj_property><obj_property name="Radix">SIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_i_c" type="array"><obj_property name="ElementShortName">mon_i_c[15:0]</obj_property><obj_property name="ObjectShortName">mon_i_c[15:0]</obj_property><obj_property name="Radix">SIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_speed" type="array"><obj_property name="ElementShortName">mon_speed[15:0]</obj_property><obj_property name="ObjectShortName">mon_speed[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_temp" type="array"><obj_property name="ElementShortName">mon_temp[15:0]</obj_property><obj_property name="ObjectShortName">mon_temp[15:0]</obj_property><obj_property name="Radix">SIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_sns_sts" type="array"><obj_property name="ElementShortName">mon_sns_sts[3:0]</obj_property><obj_property name="ObjectShortName">mon_sns_sts[3:0]</obj_property><obj_property name="Radix">BINARYRADIX</obj_property></wvobject>
+   </wvobject>
+   <wvobject fp_name="Monitoring Features &amp; Detection" type="group">
+      <obj_property name="label">Monitoring Features and Detection</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_i_peak" type="array"><obj_property name="ElementShortName">mon_i_peak[15:0]</obj_property><obj_property name="ObjectShortName">mon_i_peak[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_i_a_rms" type="array"><obj_property name="ElementShortName">mon_i_a_rms[15:0]</obj_property><obj_property name="ObjectShortName">mon_i_a_rms[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_freq_est_hz" type="array"><obj_property name="ElementShortName">mon_freq_est_hz[15:0]</obj_property><obj_property name="ObjectShortName">mon_freq_est_hz[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_imbalance_ms" type="array"><obj_property name="ElementShortName">mon_imbalance_ms[31:0]</obj_property><obj_property name="ObjectShortName">mon_imbalance_ms[31:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_active_faults" type="array"><obj_property name="ElementShortName">mon_active_faults[6:0]</obj_property><obj_property name="ObjectShortName">mon_active_faults[6:0]</obj_property><obj_property name="Radix">BINARYRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/mon_det_latency" type="array"><obj_property name="ElementShortName">mon_det_latency[15:0]</obj_property><obj_property name="ObjectShortName">mon_det_latency[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+   </wvobject>
+   <wvobject fp_name="Recovery Outputs" type="group">
+      <obj_property name="label">Recovery Outputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_integrated_automotive_demo/op_mode" type="array"><obj_property name="ElementShortName">op_mode[1:0]</obj_property><obj_property name="ObjectShortName">op_mode[1:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/safe_state" type="logic"><obj_property name="ElementShortName">safe_state</obj_property><obj_property name="ObjectShortName">safe_state</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/crit_latched" type="logic"><obj_property name="ElementShortName">crit_latched</obj_property><obj_property name="ObjectShortName">crit_latched</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/red_sel" type="array"><obj_property name="ElementShortName">red_sel[3:0]</obj_property><obj_property name="ObjectShortName">red_sel[3:0]</obj_property><obj_property name="Radix">BINARYRADIX</obj_property></wvobject>
+      <wvobject fp_name="/tb_integrated_automotive_demo/last_latency" type="array"><obj_property name="ElementShortName">last_latency[15:0]</obj_property><obj_property name="ObjectShortName">last_latency[15:0]</obj_property><obj_property name="Radix">UNSIGNEDDECRADIX</obj_property></wvobject>
+   </wvobject>
+</wave_config>

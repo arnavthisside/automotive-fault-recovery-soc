@@ -1,0 +1,8 @@
+# running in verification/formal/reconfig_safety_formal/src/
+read -sv reconfig_safety_formal.sv
+prep -top reconfig_safety_formal
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

@@ -1,0 +1,53 @@
+# System Configuration — Automotive Fault Recovery & Dynamic Reconfiguration SoC
+project:
+  name: "automotive-fault-recovery-soc"
+  title: "FPGA-Based Automotive Fault Recovery and Dynamic Reconfiguration System with RISC-V Embedded Control"
+  institution: "RV College of Engineering — Centre of Excellence in e-Mobility (CoE-EM)"
+  collaboration: "RVCE x Greaves Electric Mobility"
+  guide: "Dr. Suresh C"
+  version: "1.0.0"
+  device_id: 0x41564652  # "AVFR"
+  hw_version: 0x00010000 # v1.0.0
+
+clock:
+  nominal_freq_hz: 50000000 # 50 MHz (20 ns period)
+  eval_freqs_hz: [25000000, 50000000, 100000000]
+
+riscv_core:
+  name: "PicoRV32"
+  isa: "RV32I"
+  license: "ISC"
+  origin: "https://github.com/YosysHQ/picorv32"
+  rom_base: 0x00000000
+  rom_size_bytes: 32768   # 32 KB (8192 x 32-bit words)
+  sram_base: 0x10000000
+  sram_size_bytes: 32768  # 32 KB (8192 x 32-bit words)
+
+peripherals:
+  uart_base: 0x20000000
+  uart_baud: 115200
+  timer_base: 0x20001000
+  gpio_base: 0x20002000
+
+recovery_domain:
+  ctrl_base: 0x40000000
+  policy_base: 0x40001000
+  logger_base: 0x40002000
+  fault_fifo_depth: 16
+  event_log_depth: 64
+  default_recovery_timeout_cycles: 32
+  num_subsystems: 4
+  channels_per_subsystem: 2 # Primary (0) and Redundant (1)
+
+operating_modes:
+  - { id: 0, name: "NORMAL",        desc: "All subsystems healthy, 100% performance" }
+  - { id: 1, name: "DEGRADED",      desc: "Fault mitigated via redundancy or derating" }
+  - { id: 2, name: "LIMP_HOME",     desc: "Severe degradation, minimal propulsion/sensing" }
+  - { id: 3, name: "SAFE_SHUTDOWN", desc: "Latched critical fault safe-state" }
+
+derating_levels:
+  - { id: 0, name: "DERATE_100", pct: 100, desc: "100% normal operation" }
+  - { id: 1, name: "DERATE_75",  pct: 75,  desc: "75% performance limit (prototype parameter)" }
+  - { id: 2, name: "DERATE_50",  pct: 50,  desc: "50% performance limit (prototype parameter)" }
+  - { id: 3, name: "DERATE_25",  pct: 25,  desc: "25% performance limit (prototype parameter)" }
+  - { id: 4, name: "DERATE_0",   pct: 0,   desc: "0% subsystem disabled" }

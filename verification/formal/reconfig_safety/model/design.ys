@@ -1,0 +1,9 @@
+# running in verification/formal/reconfig_safety/src/
+plugin -i slang
+read_slang fault_recovery_pkg.sv reconfig_controller.sv reconfig_safety_props.sv --top reconfig_safety_props
+prep -top reconfig_safety_props
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

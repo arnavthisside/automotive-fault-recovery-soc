@@ -1,0 +1,81 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Wed Nov 25 04:48:50 2026
+| Host         : <workstation> running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file V://vivado/reports/impl_utilization_hier.rpt
+| Design       : pynq_board_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                        Instance                       |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| pynq_board_top                                        |                                                (top) |       8243 |       7949 |     112 |  182 | 17133 |     18 |      0 |          0 |
+|   (pynq_board_top)                                    |                                                (top) |         62 |         62 |       0 |    0 |   164 |      0 |      0 |          0 |
+|   dbg_hub                                             |                                              dbg_hub |        472 |        448 |      24 |    0 |   753 |      0 |      0 |          0 |
+|     inst                                              |                           dbg_hub_xsdbm_v3_0_5_xsdbm |        472 |        448 |      24 |    0 |   753 |      0 |      0 |          0 |
+|       BSCANID.u_xsdbm_id                              |                        dbg_hub_xsdbm_v3_0_5_xsdbm_id |        472 |        448 |      24 |    0 |   753 |      0 |      0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch               |                    dbg_hub_xsdbm_v3_0_5_bscan_switch |        124 |        124 |       0 |    0 |   125 |      0 |      0 |          0 |
+|         CORE_XSDB.UUT_MASTER                          |                       dbg_hub_xsdbm_v3_0_5_icon2xsdb |        296 |        272 |      24 |    0 |   566 |      0 |      0 |          0 |
+|           U_ICON_INTERFACE                            |                              dbg_hub_xsdbm_v3_0_5_if |        165 |        141 |      24 |    0 |   456 |      0 |      0 |          0 |
+|             U_CMD6_WR                                 |                           dbg_hub_xsdbm_v3_0_5_wrreg |         45 |         33 |      12 |    0 |   110 |      0 |      0 |          0 |
+|               U_WR_FIFO                               |                          dbg_hub_xsdbm_v3_0_5_wrfifo |         43 |         31 |      12 |    0 |    90 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst |                       dbg_hub_fifo_generator_v13_1_5 |         42 |         30 |      12 |    0 |    90 |      0 |      0 |          0 |
+|                   inst_fifo_gen                       |                 dbg_hub_fifo_generator_v13_1_5_synth |         42 |         30 |      12 |    0 |    90 |      0 |      0 |          0 |
+|                     gconvfifo.rf                      |                           dbg_hub_fifo_generator_top |         42 |         30 |      12 |    0 |    90 |      0 |      0 |          0 |
+|                       grf.rf                          |                       dbg_hub_fifo_generator_ramfifo |         42 |         30 |      12 |    0 |    90 |      0 |      0 |          0 |
+|             U_CMD4                                    |         dbg_hub_xsdbm_v3_0_5_ctl_reg__parameterized0 |         12 |         12 |       0 |    0 |    62 |      0 |      0 |          0 |
+|             U_CMD6_RD                                 |                           dbg_hub_xsdbm_v3_0_5_rdreg |         69 |         57 |      12 |    0 |   134 |      0 |      0 |          0 |
+|               U_RD_FIFO                               |                          dbg_hub_xsdbm_v3_0_5_rdfifo |         67 |         55 |      12 |    0 |   114 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst |       dbg_hub_fifo_generator_v13_1_5__parameterized0 |         47 |         35 |      12 |    0 |   114 |      0 |      0 |          0 |
+|                   inst_fifo_gen                       | dbg_hub_fifo_generator_v13_1_5_synth__parameterized0 |         47 |         35 |      12 |    0 |   114 |      0 |      0 |          0 |
+|                     gconvfifo.rf                      |           dbg_hub_fifo_generator_top__parameterized0 |         47 |         35 |      12 |    0 |   114 |      0 |      0 |          0 |
+|                       grf.rf                          |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         47 |         35 |      12 |    0 |   114 |      0 |      0 |          0 |
+|           U_XSDB_BUS_CONTROLLER                       |                         dbg_hub_xsdbm_v3_0_5_bus_ctl |         83 |         83 |       0 |    0 |    54 |      0 |      0 |          0 |
+|   gen_debug.u_ila                                     |                                                ila_0 |       1236 |       1054 |       0 |  182 |  1991 |      2 |      0 |          0 |
+|     inst                                              |                                ila_0_ila_v6_2_19_ila |       1236 |       1054 |       0 |  182 |  1991 |      2 |      0 |          0 |
+|       ila_core_inst                                   |                           ila_0_ila_v6_2_19_ila_core |       1235 |       1053 |       0 |  182 |  1985 |      2 |      0 |          0 |
+|         (ila_core_inst)                               |                           ila_0_ila_v6_2_19_ila_core |         35 |          0 |       0 |   35 |   110 |      0 |      0 |          0 |
+|         u_ila_cap_ctrl                                |                ila_0_ila_v6_2_19_ila_cap_ctrl_legacy |         78 |         31 |       0 |   47 |   127 |      0 |      0 |          0 |
+|           u_cap_addrgen                               |                    ila_0_ila_v6_2_19_ila_cap_addrgen |         63 |         26 |       0 |   37 |   121 |      0 |      0 |          0 |
+|             (u_cap_addrgen)                           |                    ila_0_ila_v6_2_19_ila_cap_addrgen |          1 |          0 |       0 |    1 |    68 |      0 |      0 |          0 |
+|         u_ila_regs                                    |                       ila_0_ila_v6_2_19_ila_register |        921 |        920 |       0 |    1 |  1438 |      0 |      0 |          0 |
+|           (u_ila_regs)                                |                       ila_0_ila_v6_2_19_ila_register |        328 |        327 |       0 |    1 |   161 |      0 |      0 |          0 |
+|           U_XSDB_SLAVE                                |                             ila_0_xsdbs_v1_0_5_xsdbs |         76 |         76 |       0 |    0 |   213 |      0 |      0 |          0 |
+|         u_trig                                        |                        ila_0_ila_v6_2_19_ila_trigger |        132 |         35 |       0 |   97 |   185 |      0 |      0 |          0 |
+|         xsdb_memory_read_inst                         |                     ila_0_ltlib_v1_0_3_generic_memrd |         60 |         58 |       0 |    2 |    91 |      0 |      0 |          0 |
+|   gen_debug.u_vio                                     |                                                vio_0 |        385 |        385 |       0 |    0 |   757 |      0 |      0 |          0 |
+|     inst                                              |                                vio_0_vio_v3_0_27_vio |        385 |        385 |       0 |    0 |   757 |      0 |      0 |          0 |
+|       U_XSDB_SLAVE                                    |                             vio_0_xsdbs_v1_0_5_xsdbs |         77 |         77 |       0 |    0 |   161 |      0 |      0 |          0 |
+|       DECODER_INST                                    |                            vio_0_vio_v3_0_27_decoder |         39 |         39 |       0 |    0 |    51 |      0 |      0 |          0 |
+|       PROBE_IN_INST                                   |                       vio_0_vio_v3_0_27_probe_in_one |        230 |        230 |       0 |    0 |   408 |      0 |      0 |          0 |
+|       PROBE_OUT_ALL_INST                              |                      vio_0_vio_v3_0_27_probe_out_all |         27 |         27 |       0 |    0 |   104 |      0 |      0 |          0 |
+|   u_soc                                               |                                   automotive_soc_top |       6091 |       6003 |      88 |    0 | 13468 |     16 |      0 |          0 |
+|     u_axi_bridge                                      |                               axi4lite_master_bridge |         73 |         73 |       0 |    0 |    43 |      0 |      0 |          0 |
+|     u_cpu                                             |                                             picorv32 |       1836 |       1748 |      88 |    0 |   630 |      0 |      0 |          0 |
+|     u_gpio                                            |                                             axi_gpio |         33 |         33 |       0 |    0 |   130 |      0 |      0 |          0 |
+|     u_recovery_domain                                 |                                  recovery_domain_top |       3776 |       3776 |       0 |    0 | 11873 |      0 |      0 |          0 |
+|       u_fault_fifo                                    |                                     fault_event_fifo |        297 |        297 |       0 |    0 |   893 |      0 |      0 |          0 |
+|       u_logger                                        |                                      hw_event_logger |       1686 |       1686 |       0 |    0 |  6112 |      0 |      0 |          0 |
+|       u_rec_fsm                                       |                                recovery_decision_fsm |        205 |        205 |       0 |    0 |   201 |      0 |      0 |          0 |
+|       u_reconfig                                      |                                  reconfig_controller |         46 |         46 |       0 |    0 |    51 |      0 |      0 |          0 |
+|       u_reg_bank                                      |                                    recovery_reg_bank |       1518 |       1518 |       0 |    0 |  4536 |      0 |      0 |          0 |
+|       u_ts_cnt                                        |                                    timestamp_counter |         32 |         32 |       0 |    0 |    64 |      0 |      0 |          0 |
+|     u_timer                                           |                                            axi_timer |         45 |         45 |       0 |    0 |   101 |      0 |      0 |          0 |
+|     u_uart                                            |                                             axi_uart |        318 |        318 |       0 |    0 |   683 |      0 |      0 |          0 |
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

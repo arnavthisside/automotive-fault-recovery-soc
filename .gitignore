@@ -1,0 +1,48 @@
+# Build & simulation artifacts
+*.o
+*.elf
+*.bin
+*.vcd
+*.fst
+*.ghw
+*.vvp
+obj_dir/
+sim_build/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/logs/*.log
+results/benchmarks/*.tmp
+dashboard/backend/__pycache__/
+.venv/
+
+# Vivado generated caches, runs, simulation snapshots & logs
+*.jou
+*.log
+*.str
+*.wdb
+*.dcp
+*.bit
+*.ltx
+dfx_runtime.txt
+vivado*.backup.*
+xsim.dir/
+vivado/projects/*/*.sim/
+vivado/projects/*/*.cache/
+vivado/projects/*/*.runs/
+vivado/projects/*/*.hw/
+vivado/projects/*/*.ip_user_files/
+vivado/projects/*/*.gen/
+
+# Large raw datasets (reproducible download scripts provided)
+datasets/raw/
+*.mat
+
+# Packaging & backup outputs (do not track in GitHub)
+FINAL_VALIDATED_SOC_DEMO_SUBMISSION/
+*.zip
+vivado_backup*/
+
+# Derived Technion datasets (fetch directly from upstream via scripts/acquire_datasets.py)
+datasets/processed/technion_*
+results/dataset_demo/technion_*_validation.csv

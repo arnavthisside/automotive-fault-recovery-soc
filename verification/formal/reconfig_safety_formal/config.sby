@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc z3
+
+[script]
+read -sv reconfig_safety_formal.sv
+prep -top reconfig_safety_formal
+
+[files]
+verification/formal/reconfig_safety_formal.sv

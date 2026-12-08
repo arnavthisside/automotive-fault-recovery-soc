@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_vivado_demo_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="fault_recovery_pkg" />
+            <top_module name="glbl" />
+            <top_module name="tb_vivado_demo" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="645450.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="645850.000 ns"></ZoomEndTime>
+      <Cursor1Time time="645630.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="240"></NameColumnWidth>
+      <ValueColumnWidth column_width="100"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="2" />
+   <wvobject fp_name="Clock and Reset" type="group">
+      <obj_property name="label">Clock and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_vivado_demo/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/rst_ni" type="logic">
+         <obj_property name="ElementShortName">rst_ni</obj_property>
+         <obj_property name="ObjectShortName">rst_ni</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="Unauthorized vs Authorized Clearance" type="group">
+      <obj_property name="label">Unauthorized vs Authorized Clearance</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_vivado_demo/ext_clear_valid" type="logic">
+         <obj_property name="ElementShortName">ext_clear_valid</obj_property>
+         <obj_property name="ObjectShortName">ext_clear_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/ext_clear_key" type="array">
+         <obj_property name="ElementShortName">ext_clear_key[15:0]</obj_property>
+         <obj_property name="ObjectShortName">ext_clear_key[15:0]</obj_property>
+         <obj_property name="Radix">HEXRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/safe_state" type="logic">
+         <obj_property name="ElementShortName">safe_state</obj_property>
+         <obj_property name="ObjectShortName">safe_state</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/crit_latched" type="logic">
+         <obj_property name="ElementShortName">crit_latched</obj_property>
+         <obj_property name="ObjectShortName">crit_latched</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/op_mode" type="array">
+         <obj_property name="ElementShortName">op_mode[1:0]</obj_property>
+         <obj_property name="ObjectShortName">op_mode[1:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/subsys_enable" type="array">
+         <obj_property name="ElementShortName">subsys_enable[3:0]</obj_property>
+         <obj_property name="ObjectShortName">subsys_enable[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
+

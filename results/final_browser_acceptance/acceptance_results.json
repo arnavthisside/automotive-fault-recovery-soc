@@ -1,0 +1,214 @@
+{
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Normal ESOGU recorded telemetry & provenance",
+      "status": "PASS",
+      "duration_s": 4.08,
+      "expected": "NORMAL, V/T/S=RECORDED, I=UNAVAILABLE, Freq=N/A",
+      "observed": {
+        "mode": "MODE: NORMAL",
+        "tagV": "RECORDED",
+        "tagT": "RECORDED",
+        "tagS": "RECORDED",
+        "tagI": "UNAVAILABLE",
+        "kpiI": "UNAVAILABLE",
+        "freq": "Freq: N/A (freq_valid=0)"
+      },
+      "screenshot": "screenshots/01_normal_esogu_provenance.png"
+    },
+    {
+      "id": 2,
+      "name": "Recorded ESOGU overtemperature & 75% derating",
+      "status": "PASS",
+      "duration_s": 15.22,
+      "expected": "DEGRADED, MTR_OT active, Motor 75% derate",
+      "observed": {
+        "mode": "MODE: DEGRADED",
+        "led6": "led on",
+        "mtr": "MOTOR10075%",
+        "tagT": "RECORDED"
+      },
+      "screenshot": "screenshots/02_recorded_esogu_overtemp_derate75.png"
+    },
+    {
+      "id": 3,
+      "name": "Sensor fault & sensor redundancy switching",
+      "status": "PASS",
+      "duration_s": 4.71,
+      "expected": "DEGRADED, SNS_FLT active, 0x10",
+      "observed": {
+        "mode": "MODE: DEGRADED",
+        "led2": "led on",
+        "sns": "SENSOR211100% (NORMAL)",
+        "last": "FLT_SNS_PRI_FAIL (0x10)"
+      },
+      "screenshot": "screenshots/03_sensor_fault_redundancy.png"
+    },
+    {
+      "id": 4,
+      "name": "Phase imbalance & motor redundancy switching",
+      "status": "PASS",
+      "duration_s": 5.07,
+      "expected": "DEGRADED, PH_IMB active, 0x06, Motor red",
+      "observed": {
+        "mode": "MODE: DEGRADED",
+        "led5": "led on",
+        "mtr": "MOTOR211100% (NORMAL)",
+        "last": "FLT_MTR_PHASE_IMBAL (0x06)"
+      },
+      "screenshot": "screenshots/04_phase_imbalance_motor_red.png"
+    },
+    {
+      "id": 5,
+      "name": "Battery undervoltage & LIMP_HOME",
+      "status": "PASS",
+      "duration_s": 4.47,
+      "expected": "LIMP_HOME, BAT_UV active, 0x21",
+      "observed": {
+        "mode": "MODE: LIMP_HOME",
+        "led3": "led on",
+        "safe": "SAFE_STATE: 0",
+        "last": "FLT_BAT_UNDERVOLT (0x21)"
+      },
+      "screenshot": "screenshots/05_battery_uv_limp_home.png"
+    },
+    {
+      "id": 6,
+      "name": "Motor overspeed & DEGRADED mode",
+      "status": "PASS",
+      "duration_s": 4.58,
+      "expected": "DEGRADED, MTR_OS active, 0x07",
+      "observed": {
+        "mode": "MODE: DEGRADED",
+        "led4": "led on",
+        "last": "FLT_MTR_OVERSPEED (0x07)"
+      },
+      "screenshot": "screenshots/06_motor_overspeed_degraded.png"
+    },
+    {
+      "id": 7,
+      "name": "Motor OC, secondary imbalance & retained crit latency",
+      "status": "PASS",
+      "duration_s": 5.06,
+      "expected": "SAFE_SHUTDOWN, MTR_OC+PH_IMB active, critLat=6 cyc",
+      "observed": {
+        "mode": "MODE: SAFE_SHUTDOWN",
+        "safe": "SAFE_STATE: 1",
+        "crit": "CRIT_LATCH: 1",
+        "led1": "led on",
+        "led5": "led on",
+        "critLat": "Retained Crit Rec: 6 cyc (120 ns)"
+      },
+      "screenshot": "screenshots/07_motor_oc_secondary_imbal_crit_lat.png"
+    },
+    {
+      "id": 8,
+      "name": "Battery OV with PicoRV32 stalled",
+      "status": "PASS",
+      "duration_s": 3.66,
+      "expected": "SAFE_SHUTDOWN, SAFE_STATE: 1 while CPU STALLED",
+      "observed": {
+        "mode": "MODE: SAFE_SHUTDOWN",
+        "safe": "SAFE_STATE: 1",
+        "crit": "CRIT_LATCH: 1",
+        "stall": "CPU: STALLED (HW ONLY)",
+        "led0": "led on"
+      },
+      "screenshot": "screenshots/08_battery_ov_cpu_stalled.png"
+    },
+    {
+      "id": 9,
+      "name": "Invalid clear key (0x1234) rejection",
+      "status": "PASS",
+      "duration_s": 0.16,
+      "expected": "SAFE_SHUTDOWN & SAFE_STATE: 1 retained",
+      "observed": {
+        "mode": "MODE: SAFE_SHUTDOWN",
+        "safe": "SAFE_STATE: 1"
+      },
+      "screenshot": "screenshots/09_invalid_clear_rejected.png"
+    },
+    {
+      "id": 10,
+      "name": "Authorized clear (0xA55A) restores NORMAL",
+      "status": "PASS",
+      "duration_s": 0.15,
+      "expected": "NORMAL, SAFE_STATE: 0, CRIT_LATCH: 0",
+      "observed": {
+        "mode": "MODE: NORMAL",
+        "safe": "SAFE_STATE: 0",
+        "crit": "CRIT_LATCH: 0"
+      },
+      "screenshot": "screenshots/10_authorized_clear_normal.png"
+    },
+    {
+      "id": 11,
+      "name": "Healthy Technion dataset replay",
+      "status": "PASS",
+      "duration_s": 7.35,
+      "expected": "NORMAL, I=RECORDED, Freq VALID",
+      "observed": {
+        "mode": "MODE: NORMAL",
+        "safe": "SAFE_STATE: 0",
+        "tagI": "RECORDED",
+        "freq": "Freq: 48 Hz (VALID)"
+      },
+      "screenshot": "screenshots/11_technion_healthy_replay.png"
+    },
+    {
+      "id": 12,
+      "name": "Open-phase Technion replay without manual injections",
+      "status": "PASS",
+      "duration_s": 10.53,
+      "expected": "SAFE_SHUTDOWN, MTR_OC (0x03), Active Injections: NONE",
+      "observed": {
+        "mode": "MODE: SAFE_SHUTDOWN",
+        "safe": "SAFE_STATE: 1",
+        "led1": "led on",
+        "last": "FLT_MTR_OVERCURRENT (0x03)",
+        "inj": "Active Injections: NONE"
+      },
+      "screenshot": "screenshots/12_technion_open_phase_fault.png"
+    },
+    {
+      "id": 13,
+      "name": "Dataset switch clears history, preserves latch, & LOOP 1",
+      "status": "PASS",
+      "duration_s": 22.78,
+      "expected": "History cleared, SAFE_STATE: 1 preserved, LOOP 1",
+      "observed": {
+        "safe_preserved_on_switch": "SAFE_STATE: 1",
+        "loop": "LOOP 1 | SAMPLE 0/180"
+      },
+      "screenshot": "screenshots/13_dataset_switch_and_loop.png"
+    },
+    {
+      "id": 14,
+      "name": "FSM trace, 69-col CSV export, & WS stale/reconnect",
+      "status": "PASS",
+      "duration_s": 2.05,
+      "expected": "69 cols, WS stale->LIVE RTL, 0 console/net errors",
+      "observed": {
+        "fsm_traces_nonzero": 1,
+        "sample_fsm_trace": "0->1->2->3->4->5->6->7->8->9->10->0",
+        "csv_shape": [
+          180,
+          69
+        ],
+        "ws_stale": "WS: DISCONNECTED (STALE)",
+        "ws_reconnected": "WS: LIVE RTL",
+        "console_errors": 0,
+        "page_errors": 0,
+        "failed_requests": 0
+      },
+      "screenshot": "screenshots/14_fsm_trace_csv_and_ws_recovery.png"
+    }
+  ]
+}

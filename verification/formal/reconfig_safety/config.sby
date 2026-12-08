@@ -1,0 +1,16 @@
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc z3
+
+[script]
+plugin -i slang
+read_slang fault_recovery_pkg.sv reconfig_controller.sv reconfig_safety_props.sv --top reconfig_safety_props
+prep -top reconfig_safety_props
+
+[files]
+rtl/packages/fault_recovery_pkg.sv
+rtl/recovery/reconfig_controller.sv
+verification/formal/reconfig_safety_props.sv

@@ -1,0 +1,51 @@
+# Memory-Mapped Register Specification (Single Source of Truth)
+# Base addresses:
+#   CTRL_BASE   = 0x40000000
+#   POLICY_BASE = 0x40001000
+#   LOGGER_BASE = 0x40002000
+
+blocks:
+  - name: "RECOVERY_CTRL"
+    base: 0x40000000
+    registers:
+      - { offset: 0x00, name: "DEVICE_ID",        access: "RO",  reset: 0x41564652, desc: "Device identification ('AVFR')" }
+      - { offset: 0x04, name: "HW_VERSION",       access: "RO",  reset: 0x00010000, desc: "Hardware version (major.minor.patch)" }
+      - { offset: 0x08, name: "GLOBAL_CTRL",      access: "RW",  reset: 0x00000001, desc: "[0]=recovery_en, [1]=sw_reset, [2]=auto_clear_noncrit, [3]=sw_recovery_mode_en" }
+      - { offset: 0x0C, name: "GLOBAL_STATUS",    access: "RO",  reset: 0x00000000, desc: "[0]=busy, [1]=safe_state_active, [2]=crit_latched, [3]=fault_active, [7:4]=fsm_state" }
+      - { offset: 0x10, name: "OPERATING_MODE",   access: "RO",  reset: 0x00000000, desc: "[1:0]=current_mode (0=NORMAL,1=DEGRADED,2=LIMP_HOME,3=SAFE_SHUTDOWN), [3:2]=prev_mode" }
+      - { offset: 0x14, name: "ACTIVE_FAULT",     access: "RO",  reset: 0x00000000, desc: "[7:0]=fault_id, [11:8]=subsys_id, [13:12]=severity, [17:14]=channel_id, [31]=valid" }
+      - { offset: 0x18, name: "RECOVERY_ACTION",  access: "RO",  reset: 0x00000000, desc: "[7:0]=last_action_mask, [10:8]=derate_level, [15:12]=status" }
+      - { offset: 0x1C, name: "CHANNEL_HEALTH",   access: "RO",  reset: 0x000000FF, desc: "[1:0]=motor_ch_health, [3:2]=sensor_ch_health, [5:4]=bat_ch_health, [7:6]=comm_ch_health" }
+      - { offset: 0x20, name: "CHANNEL_ISOLATION",access: "RO",  reset: 0x00000000, desc: "[1:0]=motor_iso, [3:2]=sensor_iso, [5:4]=bat_iso, [7:6]=comm_iso" }
+      - { offset: 0x24, name: "REDUNDANCY_SEL",   access: "RO",  reset: 0x00000000, desc: "[0]=motor_sel, [1]=sensor_sel, [2]=bat_sel, [3]=comm_sel (0=Primary,1=Redundant)" }
+      - { offset: 0x28, name: "DERATING_STATUS",  access: "RO",  reset: 0x00000000, desc: "[2:0]=motor_derate, [6:4]=sensor_derate, [10:8]=bat_derate, [14:12]=comm_derate" }
+      - { offset: 0x2C, name: "RECOVERY_TIMEOUT", access: "RW",  reset: 0x00000020, desc: "Max cycles for recovery acknowledgement before escalation" }
+      - { offset: 0x30, name: "FAULT_INJECT",     access: "WO",  reset: 0x00000000, desc: "Write triggers SW fault injection: [7:0]=fault_id, [11:8]=subsys, [13:12]=sev, [17:14]=ch, [31]=strobe" }
+      - { offset: 0x34, name: "FAULT_CLEAR",      access: "WO",  reset: 0x00000000, desc: "[0]=clear_req, [3:1]=subsys_mask, [31:16]=auth_key (0xA55A required for critical)" }
+      - { offset: 0x38, name: "INT_ENABLE",       access: "RW",  reset: 0x0000000F, desc: "[0]=fault_rx, [1]=rec_done, [2]=crit_fault, [3]=log_overflow" }
+      - { offset: 0x3C, name: "INT_STATUS",       access: "W1C", reset: 0x00000000, desc: "[0]=fault_rx, [1]=rec_done, [2]=crit_fault, [3]=log_overflow (Write-1-to-Clear)" }
+      - { offset: 0x40, name: "FIFO_STATUS",      access: "RO",  reset: 0x00000001, desc: "[0]=empty, [1]=full, [2]=overflow_sticky, [7:3]=count, [15:8]=dropped_cnt" }
+      - { offset: 0x44, name: "RECOVERY_LATENCY", access: "RO",  reset: 0x00000000, desc: "[15:0]=last_rec_cycles, [31:16]=max_rec_cycles" }
+      - { offset: 0x48, name: "TIMESTAMP_LO",     access: "RO",  reset: 0x00000000, desc: "Lower 32 bits of free-running cycle timestamp counter" }
+      - { offset: 0x4C, name: "TIMESTAMP_HI",     access: "RO",  reset: 0x00000000, desc: "Upper 32 bits of free-running cycle timestamp counter" }
+      - { offset: 0x50, name: "POLICY_COMMIT",    access: "WO",  reset: 0x00000000, desc: "[0]=commit shadow policy registers atomically, [1]=shadow_dirty (RO)" }
+      - { offset: 0x54, name: "SW_RECONFIG_OUT",  access: "RW",  reset: 0x00000000, desc: "Direct SW-controlled reconfiguration register (used only in SW benchmark mode)" }
+
+  - name: "POLICY_TABLE"
+    base: 0x40001000
+    registers:
+      - { offset: 0x00, name: "SEV_POLICY_INFO",     access: "RW", reset: 0x00000001, desc: "Default policy for INFO severity (shadowed until POLICY_COMMIT)" }
+      - { offset: 0x04, name: "SEV_POLICY_WARNING",  access: "RW", reset: 0x00000919, desc: "Default policy for WARNING severity" }
+      - { offset: 0x08, name: "SEV_POLICY_MAJOR",    access: "RW", reset: 0x00004917, desc: "Default policy for MAJOR severity" }
+      - { offset: 0x0C, name: "SEV_POLICY_CRITICAL", access: "RO", reset: 0x0000FC7B, desc: "Mandatory policy for CRITICAL severity (locked)" }
+      # Offsets 0x40..0xBC: Per-fault override table (indexed by fault_id 0..63, 4 bytes each)
+
+  - name: "EVENT_LOGGER"
+    base: 0x40002000
+    registers:
+      - { offset: 0x00, name: "LOG_CTRL",     access: "RW",  reset: 0x00000001, desc: "[0]=log_en, [1]=clear_log, [2]=overwrite_on_full" }
+      - { offset: 0x04, name: "LOG_STATUS",   access: "RO",  reset: 0x00000000, desc: "[7:0]=count, [8]=empty, [9]=full, [10]=overflow_sticky, [31:16]=total_events" }
+      - { offset: 0x08, name: "LOG_RD_INDEX", access: "RW",  reset: 0x00000000, desc: "Entry index to read from circular buffer (0..63)" }
+      - { offset: 0x0C, name: "LOG_DATA_W0",  access: "RO",  reset: 0x00000000, desc: "[15:0]=seq_num, [23:16]=fault_id, [27:24]=subsys, [29:28]=sev, [31:30]=ch" }
+      - { offset: 0x10, name: "LOG_DATA_W1",  access: "RO",  reset: 0x00000000, desc: "[31:0]=timestamp_lo" }
+      - { offset: 0x14, name: "LOG_DATA_W2",  access: "RO",  reset: 0x00000000, desc: "[7:0]=action_mask, [9:8]=prev_mode, [11:10]=new_mode, [15:12]=status, [31:16]=latency_cycles" }

@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_vivado_demo_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="fault_recovery_pkg" />
+            <top_module name="glbl" />
+            <top_module name="tb_vivado_demo" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="650000.000 ns"></ZoomEndTime>
+      <Cursor1Time time="10000.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="240"></NameColumnWidth>
+      <ValueColumnWidth column_width="100"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="2" />
+   <wvobject fp_name="Clock and Reset" type="group">
+      <obj_property name="label">Clock and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_vivado_demo/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/rst_ni" type="logic">
+         <obj_property name="ElementShortName">rst_ni</obj_property>
+         <obj_property name="ObjectShortName">rst_ni</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="RISC-V Boot and UART" type="group">
+      <obj_property name="label">RISC-V Boot and UART</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_vivado_demo/boot_seen" type="logic">
+         <obj_property name="ElementShortName">boot_seen</obj_property>
+         <obj_property name="ObjectShortName">boot_seen</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/sim_tx_valid" type="logic">
+         <obj_property name="ElementShortName">sim_tx_valid</obj_property>
+         <obj_property name="ObjectShortName">sim_tx_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/sim_tx_byte" type="array">
+         <obj_property name="ElementShortName">sim_tx_byte[7:0]</obj_property>
+         <obj_property name="ObjectShortName">sim_tx_byte[7:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/uart_tx" type="logic">
+         <obj_property name="ElementShortName">uart_tx</obj_property>
+         <obj_property name="ObjectShortName">uart_tx</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/dut/cpu_mem_valid" type="logic">
+         <obj_property name="ElementShortName">cpu_mem_valid</obj_property>
+         <obj_property name="ObjectShortName">cpu_mem_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/dut/cpu_mem_instr" type="logic">
+         <obj_property name="ElementShortName">cpu_mem_instr</obj_property>
+         <obj_property name="ObjectShortName">cpu_mem_instr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/dut/cpu_mem_addr" type="array">
+         <obj_property name="ElementShortName">cpu_mem_addr[31:0]</obj_property>
+         <obj_property name="ObjectShortName">cpu_mem_addr[31:0]</obj_property>
+         <obj_property name="Radix">HEXRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/dut/cpu_mem_rdata" type="array">
+         <obj_property name="ElementShortName">cpu_mem_rdata[31:0]</obj_property>
+         <obj_property name="ObjectShortName">cpu_mem_rdata[31:0]</obj_property>
+         <obj_property name="Radix">HEXRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_vivado_demo/op_mode" type="array">
+         <obj_property name="ElementShortName">op_mode[1:0]</obj_property>
+         <obj_property name="ObjectShortName">op_mode[1:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>

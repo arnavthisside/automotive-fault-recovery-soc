@@ -1,0 +1,76 @@
+# Default Recovery Policy Table
+# Action bitmask:
+#   bit 0: LOG_EVENT
+#   bit 1: ISOLATE_CHANNEL
+#   bit 2: SWITCH_REDUNDANT
+#   bit 3: APPLY_DERATING
+#   bit 4: CHANGE_MODE
+#   bit 5: DISABLE_SUBSYSTEM
+#   bit 6: ASSERT_SAFE_STATE
+
+action_bits:
+  LOG_EVENT:         0x01
+  ISOLATE_CHANNEL:   0x02
+  SWITCH_REDUNDANT:  0x04
+  APPLY_DERATING:    0x08
+  CHANGE_MODE:       0x10
+  DISABLE_SUBSYSTEM: 0x20
+  ASSERT_SAFE_STATE: 0x40
+
+# Policy entry format (32-bit packed):
+#   [7:0]   action_mask
+#   [10:8]  target_derate (0=100%, 1=75%, 2=50%, 3=25%, 4=0%)
+#   [12:11] target_mode   (0=NORMAL, 1=DEGRADED, 2=LIMP_HOME, 3=SAFE_SHUTDOWN)
+#   [13]    latch_fault
+#   [14]    escalate_if_no_red
+#   [15]    crit_lock (prevents firmware from weakening mandatory critical safeguard)
+
+default_severity_policies:
+  INFO:
+    action_mask: 0x01 # LOG_EVENT
+    target_derate: 0
+    target_mode: 0
+    latch_fault: false
+    escalate_if_no_red: false
+    crit_lock: false
+
+  WARNING:
+    action_mask: 0x19 # LOG_EVENT | APPLY_DERATING | CHANGE_MODE
+    target_derate: 1  # 75%
+    target_mode: 1    # DEGRADED
+    latch_fault: false
+    escalate_if_no_red: false
+    crit_lock: false
+
+  MAJOR:
+    action_mask: 0x17 # LOG_EVENT | ISOLATE_CHANNEL | SWITCH_REDUNDANT | CHANGE_MODE
+    target_derate: 1  # 75%
+    target_mode: 1    # DEGRADED
+    latch_fault: false
+    escalate_if_no_red: true
+    crit_lock: false
+
+  CRITICAL:
+    action_mask: 0x7B # LOG | ISOLATE | DERATE(0%) | CHANGE_MODE(SAFE) | DISABLE | SAFE_STATE
+    target_derate: 4  # 0%
+    target_mode: 3    # SAFE_SHUTDOWN
+    latch_fault: true
+    escalate_if_no_red: true
+    crit_lock: true   # Cannot be disabled by firmware
+
+# Per-fault overrides (optional)
+fault_overrides:
+  FLT_BAT_UNDERVOLT:
+    action_mask: 0x19 # LOG | APPLY_DERATING | CHANGE_MODE
+    target_derate: 2  # 50%
+    target_mode: 2    # LIMP_HOME
+    latch_fault: false
+    escalate_if_no_red: false
+    crit_lock: false
+  FLT_BAT_COMM_FAIL:
+    action_mask: 0x39 # LOG | APPLY_DERATING | CHANGE_MODE | DISABLE_SUBSYSTEM
+    target_derate: 3  # 25%
+    target_mode: 2    # LIMP_HOME
+    latch_fault: true
+    escalate_if_no_red: false
+    crit_lock: false

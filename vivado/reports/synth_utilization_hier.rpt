@@ -1,0 +1,60 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Wed Nov 25 04:32:55 2026
+| Host         : <workstation> running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file V://vivado/reports/synth_utilization_hier.rpt
+| Design       : pynq_board_top
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------+---------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|            Instance           |                 Module                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------+---------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| pynq_board_top                |                                 (top) |       7903 |       7601 |      88 |  214 | 16424 |     18 |      0 |          0 |
+|   (pynq_board_top)            |                                 (top) |         65 |         65 |       0 |    0 |   164 |      0 |      0 |          0 |
+|   gen_debug.u_ila             |                                 ila_0 |       1308 |       1094 |       0 |  214 |  2037 |      2 |      0 |          0 |
+|     inst                      |                 ila_0_ila_v6_2_19_ila |       1308 |       1094 |       0 |  214 |  2037 |      2 |      0 |          0 |
+|       ila_core_inst           |            ila_0_ila_v6_2_19_ila_core |       1307 |       1093 |       0 |  214 |  2031 |      2 |      0 |          0 |
+|         (ila_core_inst)       |            ila_0_ila_v6_2_19_ila_core |         67 |          0 |       0 |   67 |   110 |      0 |      0 |          0 |
+|         u_ila_cap_ctrl        | ila_0_ila_v6_2_19_ila_cap_ctrl_legacy |         96 |         49 |       0 |   47 |   173 |      0 |      0 |          0 |
+|           u_cap_addrgen       |     ila_0_ila_v6_2_19_ila_cap_addrgen |         80 |         43 |       0 |   37 |   167 |      0 |      0 |          0 |
+|             (u_cap_addrgen)   |     ila_0_ila_v6_2_19_ila_cap_addrgen |         17 |         16 |       0 |    1 |   114 |      0 |      0 |          0 |
+|         u_ila_regs            |        ila_0_ila_v6_2_19_ila_register |        943 |        942 |       0 |    1 |  1438 |      0 |      0 |          0 |
+|           (u_ila_regs)        |        ila_0_ila_v6_2_19_ila_register |        332 |        331 |       0 |    1 |   161 |      0 |      0 |          0 |
+|           U_XSDB_SLAVE        |              ila_0_xsdbs_v1_0_5_xsdbs |         76 |         76 |       0 |    0 |   213 |      0 |      0 |          0 |
+|         u_trig                |         ila_0_ila_v6_2_19_ila_trigger |        132 |         35 |       0 |   97 |   185 |      0 |      0 |          0 |
+|         xsdb_memory_read_inst |      ila_0_ltlib_v1_0_3_generic_memrd |         60 |         58 |       0 |    2 |    91 |      0 |      0 |          0 |
+|   gen_debug.u_vio             |                                 vio_0 |        386 |        386 |       0 |    0 |   757 |      0 |      0 |          0 |
+|     inst                      |                 vio_0_vio_v3_0_27_vio |        386 |        386 |       0 |    0 |   757 |      0 |      0 |          0 |
+|       U_XSDB_SLAVE            |              vio_0_xsdbs_v1_0_5_xsdbs |         77 |         77 |       0 |    0 |   161 |      0 |      0 |          0 |
+|       DECODER_INST            |             vio_0_vio_v3_0_27_decoder |         39 |         39 |       0 |    0 |    51 |      0 |      0 |          0 |
+|       PROBE_IN_INST           |        vio_0_vio_v3_0_27_probe_in_one |        230 |        230 |       0 |    0 |   408 |      0 |      0 |          0 |
+|       PROBE_OUT_ALL_INST      |       vio_0_vio_v3_0_27_probe_out_all |         28 |         28 |       0 |    0 |   104 |      0 |      0 |          0 |
+|   u_soc                       |                    automotive_soc_top |       6144 |       6056 |      88 |    0 | 13466 |     16 |      0 |          0 |
+|     u_uart                    |                              axi_uart |        320 |        320 |       0 |    0 |   683 |      0 |      0 |          0 |
+|     u_axi_bridge              |                axi4lite_master_bridge |         74 |         74 |       0 |    0 |    43 |      0 |      0 |          0 |
+|     u_cpu                     |                              picorv32 |       1851 |       1763 |      88 |    0 |   630 |      0 |      0 |          0 |
+|     u_gpio                    |                              axi_gpio |         33 |         33 |       0 |    0 |   130 |      0 |      0 |          0 |
+|     u_recovery_domain         |                   recovery_domain_top |       3819 |       3819 |       0 |    0 | 11873 |      0 |      0 |          0 |
+|       u_fault_fifo            |                      fault_event_fifo |        305 |        305 |       0 |    0 |   893 |      0 |      0 |          0 |
+|       u_logger                |                       hw_event_logger |       1718 |       1718 |       0 |    0 |  6112 |      0 |      0 |          0 |
+|       u_rec_fsm               |                 recovery_decision_fsm |        206 |        206 |       0 |    0 |   201 |      0 |      0 |          0 |
+|       u_reconfig              |                   reconfig_controller |         46 |         46 |       0 |    0 |    51 |      0 |      0 |          0 |
+|       u_reg_bank              |                     recovery_reg_bank |       1518 |       1518 |       0 |    0 |  4536 |      0 |      0 |          0 |
+|       u_ts_cnt                |                     timestamp_counter |         32 |         32 |       0 |    0 |    64 |      0 |      0 |          0 |
+|     u_timer                   |                             axi_timer |         45 |         45 |       0 |    0 |   101 |      0 |      0 |          0 |
++-------------------------------+---------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

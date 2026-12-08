@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Wed Nov 25 04:49:21 2026
+| Host         : <workstation> running 64-bit major release  (build 9200)
+| Command      : report_clock_interaction -file V://vivado/reports/impl_clock_interaction.rpt
+| Design       : pynq_board_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Interaction Report
+
+Clock Interaction Table
+-----------------------
+
+                                                                                                                                                                                        WNS                            TNS Failing  TNS Total    WNS Path         Clock-Pair           Inter-Clock                  
+From Clock                                                                                  To Clock                                                                                    Clock Edges  WNS(ns)  TNS(ns)    Endpoints    Endpoints  Requirement(ns)  Classification       Constraints                  
+------------------------------------------------------------------------------------------  ------------------------------------------------------------------------------------------  -----------  -------  -------  -----------  -----------  ---------------  -------------------  ---------------------------  
+clk_out1_clk_wiz_0                                                                          clk_out1_clk_wiz_0                                                                          rise - rise     4.86     0.00            0        39708            20.00  Clean                Partial False Path           
+clk_out1_clk_wiz_0                                                                          clk_out1_clk_wiz_0_1                                                                        rise - rise     4.86     0.00            0        39708            20.00  No Common Clock      Partial False Path (unsafe)  
+clk_out1_clk_wiz_0                                                                          dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  rise - rise    18.49     0.00            0          103            20.00  Ignored              Max Delay Datapath Only      
+clk_out1_clk_wiz_0_1                                                                        clk_out1_clk_wiz_0                                                                          rise - rise     4.86     0.00            0        39708            20.00  No Common Clock      Partial False Path (unsafe)  
+clk_out1_clk_wiz_0_1                                                                        clk_out1_clk_wiz_0_1                                                                        rise - rise     4.86     0.00            0        39708            20.00  Clean                Partial False Path           
+clk_out1_clk_wiz_0_1                                                                        dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  rise - rise    18.49     0.00            0          103            20.00  Ignored              Max Delay Datapath Only      
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  clk_out1_clk_wiz_0                                                                          rise - rise    31.58     0.00            0           87            33.00  Ignored              Max Delay Datapath Only      
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  clk_out1_clk_wiz_0_1                                                                        rise - rise    31.58     0.00            0           87            33.00  Ignored              Max Delay Datapath Only      
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  rise - rise    26.25     0.00            0         1033            33.00  Clean                Timed                        
+
+

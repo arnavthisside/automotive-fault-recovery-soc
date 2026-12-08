@@ -1,0 +1,42 @@
+# Standardized Automotive Fault Definitions (Laboratory Proof-of-Concept)
+# Note: Abstract digital fault events, NOT a validated ISO 26262 / production specification.
+
+subsystems:
+  - { id: 0, name: "MOTOR_DRIVE",  has_redundant: true,  desc: "Motor Drive Subsystem (Primary / Redundant)" }
+  - { id: 1, name: "SENSOR",       has_redundant: true,  desc: "Sensor Subsystem (Primary / Redundant)" }
+  - { id: 2, name: "BATTERY",      has_redundant: false, desc: "Battery Management Interface" }
+  - { id: 3, name: "COMM",         has_redundant: true,  desc: "Communication Subsystem (Primary / Redundant)" }
+
+severities:
+  - { id: 0, name: "INFO",     desc: "Informational event; log only" }
+  - { id: 1, name: "WARNING",  desc: "Warning event; log and optional derating" }
+  - { id: 2, name: "MAJOR",    desc: "Major fault; isolate channel and switch to redundant" }
+  - { id: 3, name: "CRITICAL", desc: "Critical fault; immediate safe-state and latch" }
+
+faults:
+  # Motor Drive Subsystem (0x01 - 0x05)
+  - { id: 0x01, name: "FLT_MTR_PRI_FAULT",    subsys: "MOTOR_DRIVE", default_sev: "MAJOR",    desc: "Primary motor drive channel fault" }
+  - { id: 0x02, name: "FLT_MTR_RED_FAULT",    subsys: "MOTOR_DRIVE", default_sev: "MAJOR",    desc: "Redundant motor drive channel fault" }
+  - { id: 0x03, name: "FLT_MTR_OVERCURRENT",  subsys: "MOTOR_DRIVE", default_sev: "CRITICAL", desc: "Motor drive overcurrent event" }
+  - { id: 0x04, name: "FLT_MTR_OVERTEMP",     subsys: "MOTOR_DRIVE", default_sev: "WARNING",  desc: "Motor drive overtemperature warning" }
+  - { id: 0x05, name: "FLT_MTR_COMM_TIMEOUT", subsys: "MOTOR_DRIVE", default_sev: "MAJOR",    desc: "Motor controller communication timeout" }
+
+  # Sensor Subsystem (0x10 - 0x14)
+  - { id: 0x10, name: "FLT_SNS_PRI_FAIL",     subsys: "SENSOR",      default_sev: "MAJOR",    desc: "Primary sensor failure" }
+  - { id: 0x11, name: "FLT_SNS_TIMEOUT",      subsys: "SENSOR",      default_sev: "WARNING",  desc: "Sensor data timeout" }
+  - { id: 0x12, name: "FLT_SNS_OUT_OF_RANGE", subsys: "SENSOR",      default_sev: "WARNING",  desc: "Out-of-range sensor reading" }
+  - { id: 0x13, name: "FLT_SNS_DISAGREE",     subsys: "SENSOR",      default_sev: "MAJOR",    desc: "Primary/redundant sensor disagreement" }
+  - { id: 0x14, name: "FLT_SNS_RED_FAIL",     subsys: "SENSOR",      default_sev: "MAJOR",    desc: "Redundant sensor failure" }
+
+  # Battery Management Subsystem (0x20 - 0x24)
+  - { id: 0x20, name: "FLT_BAT_OVERVOLT",     subsys: "BATTERY",     default_sev: "CRITICAL", desc: "Battery overvoltage event" }
+  - { id: 0x21, name: "FLT_BAT_UNDERVOLT",    subsys: "BATTERY",     default_sev: "MAJOR",    desc: "Battery undervoltage event" }
+  - { id: 0x22, name: "FLT_BAT_OVERTEMP",     subsys: "BATTERY",     default_sev: "CRITICAL", desc: "Battery overtemperature event" }
+  - { id: 0x23, name: "FLT_BAT_OVERCURRENT",  subsys: "BATTERY",     default_sev: "CRITICAL", desc: "Battery overcurrent event" }
+  - { id: 0x24, name: "FLT_BAT_COMM_FAIL",    subsys: "BATTERY",     default_sev: "MAJOR",    desc: "BMS communication failure" }
+
+  # Communication Subsystem (0x30 - 0x33)
+  - { id: 0x30, name: "FLT_COM_TIMEOUT",      subsys: "COMM",        default_sev: "WARNING",  desc: "Communication timeout" }
+  - { id: 0x31, name: "FLT_COM_INVALID_MSG",  subsys: "COMM",        default_sev: "INFO",     desc: "Invalid message event" }
+  - { id: 0x32, name: "FLT_COM_PRI_FAIL",     subsys: "COMM",        default_sev: "MAJOR",    desc: "Primary communication channel failure" }
+  - { id: 0x33, name: "FLT_COM_RED_FAIL",     subsys: "COMM",        default_sev: "MAJOR",    desc: "Redundant communication channel failure" }

@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-08T18:01:36.455243",
+  "datasets": {
+    "esogu_ml5ev": {
+      "name": "ESOGU-ML5EV",
+      "zenodo_doi": "10.5281/zenodo.14912892",
+      "github": "https://github.com/snmbzkrt87/ESOGU-ML5EV",
+      "license": "Apache-2.0",
+      "sample_rate_hz": 1.0,
+      "available_signals": [
+        "DC_Link_Voltage",
+        "DC_Link_Current",
+        "MotorTemperature",
+        "Speed_Measured",
+        "Torque_Measured",
+        "Time_Stamp"
+      ],
+      "unavailable_signals": [
+        "Phase_A_Current",
+        "Phase_B_Current",
+        "Phase_C_Current",
+        "Sensor_Status_Flags"
+      ]
+    },
+    "technion_motor_faults": {
+      "name": "Technion Synchronous Motor Electrical Fault Dataset",
+      "gitlab": "https://gitlab.com/power-systems-technion/motor-faults",
+      "available_signals": [
+        "Voltage_0..2",
+        "Current_0..2",
+        "Rotor_Current",
+        "Speed",
+        "Fault_Label"
+      ],
+      "unavailable_signals": [
+        "DC_Link_Voltage",
+        "Motor_Temperature"
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "profile": "esogu_15lms_thermal_transition",
+      "source_file": "15LMS.csv",
+      "samples": 180,
+      "sample_rate_hz": 1.0,
+      "v_bus_range_v": [
+        48.29,
+        50.05
+      ],
+      "temp_range_c": [
+        81.08,
+        88.0
+      ],
+      "speed_range_rpm": [
+        462.8,
+        1684.4
+      ],
+      "natural_overtemp_samples": 36,
+      "csv_path": "datasets/processed/esogu_15lms_thermal_transition.csv",
+      "rtl_stream_path": "datasets/processed/esogu_15lms_thermal_transition.hex"
+    },
+    {
+      "profile": "esogu_35lms_high_speed",
+      "source_file": "35LMS.csv",
+      "samples": 180,
+      "sample_rate_hz": 1.0,
+      "v_bus_range_v": [
+        47.23,
+        50.3
+      ],
+      "temp_range_c": [
+        53.09,
+        64.72
+      ],
+      "speed_range_rpm": [
+        176.4,
+        4543.4
+      ],
+      "natural_overtemp_samples": 0,
+      "csv_path": "datasets/processed/esogu_35lms_high_speed.csv",
+      "rtl_stream_path": "datasets/processed/esogu_35lms_high_speed.hex"
+    },
+    {
+      "profile": "esogu_25lms_mixed_drive",
+      "source_file": "25LMS.csv",
+      "samples": 180,
+      "sample_rate_hz": 1.0,
+      "v_bus_range_v": [
+        47.78,
+        50.28
+      ],
+      "temp_range_c": [
+        76.0,
+        79.44
+      ],
+      "speed_range_rpm": [
+        -5.1,
+        3441.6
+      ],
+      "natural_overtemp_samples": 0,
+      "csv_path": "datasets/processed/esogu_25lms_mixed_drive.csv",
+      "rtl_stream_path": "datasets/processed/esogu_25lms_mixed_drive.hex"
+    },
+    {
+      "profile": "technion_normal_motor",
+      "source_file": "Preprocessed_No_failed.mat",
+      "samples": 240,
+      "raw_shape": [
+        329,
+        10000,
+        9
+      ],
+      "raw_keys": [
+        "label_data",
+        "train_data"
+      ],
+      "csv_path": "datasets/processed/technion_normal_motor.csv",
+      "rtl_stream_path": "datasets/processed/technion_normal_motor.hex"
+    },
+    {
+      "profile": "technion_open_phase_fault",
+      "source_file": "Preprocessed_Disconnect_Phase_10_11_21_.mat",
+      "samples": 240,
+      "raw_shape": [
+        703,
+        10000,
+        9
+      ],
+      "raw_keys": [
+        "label_data",
+        "train_data"
+      ],
+      "csv_path": "datasets/processed/technion_open_phase_fault.csv",
+      "rtl_stream_path": "datasets/processed/technion_open_phase_fault.hex"
+    }
+  ]
+}

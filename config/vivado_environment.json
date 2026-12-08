@@ -1,0 +1,12 @@
+﻿{
+    "vivado_version":  "vivado v2025.2 (64-bit)",
+    "vivado_bat":  "vivado.bat",
+    "vivado_bin":  "<XILINX_VIVADO>\\bin",
+    "vivado_root":  "<XILINX_VIVADO>",
+    "xvlog_bat":  "xvlog.bat",
+    "xelab_bat":  "xelab.bat",
+    "xsim_bat":  "xsim.bat",
+    "provisional_part":  "xc7z020clg400-1",
+    "provisional_board":  "pynq-z2",
+    "detected_at":  "2026-11-25T02:43:11.5923882+05:30"
+}
